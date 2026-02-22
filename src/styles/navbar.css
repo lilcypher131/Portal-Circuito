@@ -1,0 +1,138 @@
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  background: rgba(15, 15, 15, 0.9);
+  color: white;
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Quando deve subir no scroll */
+.navbar.hidden {
+  transform: translateY(-100%);
+}
+
+/* LOGO */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  color: white;
+}
+
+.logo-text span:first-child {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.logo-text span:last-child {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* LINKS (Desktop) */
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a {
+  margin: 0 15px;
+  color: white;
+  text-decoration: none;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #dbaa2b;
+}
+
+/* --- Estilo do Botão Hambúrguer --- */
+.hamburger {
+  display: none; /* Escondido no Desktop */
+  cursor: pointer;
+  background: none;
+  border: none;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 1001; /* Fica acima do menu aberto */
+  padding: 5px;
+}
+
+.bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 2px;
+}
+
+/* --- Media Query para Mobile --- */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 20px; /* Reduz o padding lateral no mobile */
+  }
+
+  .hamburger {
+    display: flex; /* Aparece apenas no Mobile */
+  }
+
+  /* Animação do "X" */
+  .hamburger.open .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .hamburger.open .bar:nth-child(2) { opacity: 0; }
+  .hamburger.open .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  .nav-links {
+    position: fixed;
+    top: 0;           /* Mudado para 0 para cobrir a tela toda se desejar */
+    padding-top: 70px; /* Mas empurra o conteúdo para baixo da altura da navbar */
+    right: -100%;     /* Escondido à direita */
+    width: 100%;
+    height: 100vh;    /* Ocupa a altura total da tela */
+    background: rgba(10, 10, 10, 0.98); /* Fundo um pouco mais sólido para leitura */
+    backdrop-filter: blur(15px);
+    
+    flex-direction: column; /* 🔥 FORÇA O EMPILHAMENTO DOS LINKS */
+    align-items: center;
+    justify-content: center;
+    gap: 40px;             /* 🔥 CRIA O ESPAÇAMENTO ENTRE OS LINKS */
+    
+    transition: 0.4s ease-in-out;
+    z-index: 1000;
+  }
+
+  .nav-links.active {
+    right: 0; /* Desliza para dentro da tela */
+  }
+
+  .nav-links a {
+    font-size: 1.8rem; /* Aumenta a fonte para facilitar o toque no celular */
+    margin: 0;         /* Reseta as margens do desktop */
+    width: 100%;       /* Ocupa a largura toda para aumentar a área de clique */
+    text-align: center;
+  }
+}

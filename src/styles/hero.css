@@ -1,0 +1,84 @@
+.hero {
+  min-height: 100vh;
+  background: #141414; /* mesma vibe da navbar */
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 8%;
+  color: white;
+}
+
+/* Lado esquerdo */
+.hero-content {
+  max-width: 50%;
+  text-align: left;
+}
+
+.hero-content h1 {
+  font-size: 3.2rem;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin-bottom: 30px;
+}
+
+/* Palavra dourado */
+.dourado {
+  color: #dbaa2b;
+}
+
+/* Botão */
+.hero-btn {
+  background: #dbaa2b;
+  border: none;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+/* Lado direito */
+.hero-image {
+  width: 40%;
+  height: 400px;
+  border: 2px dashed #333; /* só pra você visualizar o espaço */
+  border-radius: 12px;
+}
+
+/* Adicione ao final do seu Hero.css */
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;      /* Empilha texto e imagem */
+    justify-content: center;     /* Centraliza o conteúdo verticalmente */
+    text-align: center;          /* Centraliza o texto */
+    padding: 100px 5% 40px;      /* Aumenta o topo para não bater na Navbar fixa */
+    gap: 40px;                   /* Espaço entre texto e imagem */
+  }
+
+  .hero-content {
+    max-width: 100%;             /* Texto ocupa a largura toda */
+  }
+
+  .hero-content h1 {
+    font-size: 2.2rem;           /* Reduz o título para não quebrar feio */
+  }
+
+  .hero-image {
+    width: 100%;                 /* Imagem ocupa a largura toda no mobile */
+    height: 250px;               /* Reduz a altura da caixa/imagem */
+  }
+}

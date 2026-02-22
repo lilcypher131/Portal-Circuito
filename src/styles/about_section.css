@@ -1,0 +1,153 @@
+.about-section {
+  padding: 120px 8%;               /* 120px de respiro vertical e 8% de margem nas laterais */
+  background: #0f0f0f;            /* Define a cor de fundo cinza quase preto (estático) */
+  color: white;                   /* Define a cor padrão de todos os textos como branco */
+  overflow: hidden;               /* Corta qualquer elemento que tente sair dos limites da seção */
+}
+
+.about-container {
+  max-width: 1200px;              /* Impede que o conteúdo se espalhe demais em telas ultra-wide */
+  margin: 0 auto;                 /* Centraliza o bloco inteiro na horizontal */
+  display: flex;                  /* Ativa o modo flexbox para colocar imagem e texto lado a lado */
+  align-items: center;            /* Alinha o conteúdo verticalmente pelo centro */
+  gap: 80px;                      /* Cria um espaçamento de 80px entre a imagem e o bloco de texto */
+}
+
+/* Lado da Imagem */
+.about-image-wrapper {
+  flex: 1;                        /* Faz com que o container da imagem ocupe 1 parte do espaço flex */
+  position: relative;             /* Permite que elementos filhos (badge) usem position absolute lucidamente */
+  width: 40%;
+  height: 400px;
+  border: 2px dashed #333;
+  border-radius: 12px;
+}
+
+.main-img {
+  width: 100%;                    /* Garante que a imagem preencha toda a largura do seu wrapper */
+  border-radius: 20px;            /* Arredonda as quinas da imagem para um visual moderno */
+  border: 1px solid rgba(219, 170, 43, 0.3); /* Adiciona uma borda dourada bem sutil e transparente */
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); /* Cria uma sombra profunda para dar efeito de flutuação */
+}
+
+/* Lado do Texto */
+.about-text { 
+  flex: 1.2;                      /* Ocupa 20% a mais de espaço que a imagem para priorizar a leitura */
+}
+
+.about-tag {
+  color: #dbaa2b;                 /* Cor dourada para a etiqueta de introdução */
+  text-transform: uppercase;      /* Letras maiúsculas para estilo de "tag" */
+  font-weight: 700;               /* Negrito forte */
+  letter-spacing: 2px;            /* Aumenta o espaço entre as letras (estilo premium) */
+  font-size: 0.8rem;              /* Tamanho de fonte pequeno e elegante */
+}
+
+.about-text h2 {
+  font-size: 3rem;                /* Título grande para impacto visual imediato */
+  margin: 15px 0 25px;            /* Espaço de 15px acima e 25px abaixo do título */
+  line-height: 1.1;               /* Aproxima as linhas do título para um visual mais denso */
+}
+
+.lead {
+  font-size: 1.1rem;              /* Fonte levemente maior que o padrão para o parágrafo principal */
+  color: #a0a0a0;                 /* Cinza suave para reduzir o contraste e destacar o título */
+  margin-bottom: 30px;            /* Espaçamento de 30px antes de começar a lista */
+}
+
+/* Lista de Benefícios */
+.benefits-list { 
+  margin-bottom: 30px;            /* Espaçamento entre a lista de itens e o banner abaixo */
+}
+
+.benefit-item {
+  display: flex;                  /* Coloca o ícone e o texto na mesma linha */
+  align-items: center;            /* Centraliza o ícone verticalmente com o texto */
+  gap: 15px;                      /* Espaço de 15px entre o ícone (check) e a frase */
+  margin-bottom: 12px;            /* Espaçamento entre cada linha da lista */
+}
+
+.check { 
+  color: #dbaa2b;                 /* Cor dourada para os símbolos de check (✓) */
+  font-weight: bold;              /* Deixa o símbolo mais grosso e visível */
+}
+
+/* Banner de Destaque */
+.banner-premium {
+  background: rgba(219, 170, 43, 0.05); /* Fundo dourado extremamente translúcido (quase transparente) */
+  border-left: 3px solid #dbaa2b; /* Linha dourada sólida apenas no lado esquerdo */
+  padding: 20px;                  /* Espaçamento interno do banner */
+  margin-bottom: 40px;            /* Espaço antes dos botões finais */
+  border-radius: 0 10px 10px 0;   /* Arredonda apenas as quinas do lado direito */
+}
+
+/* Botões */
+.about-buttons { 
+  display: flex;                  /* Coloca os dois botões lado a lado */
+  gap: 20px;                      /* Espaço de 20px entre os botões */
+}
+
+.btn-gold {
+  background: #dbaa2b;            /* Fundo dourado sólido */
+  border: none;                   /* Remove bordas padrões do navegador */
+  padding: 16px 30px;             /* Botão grande e confortável para clique */
+  border-radius: 8px;             /* Quinas levemente arredondadas */
+  font-weight: 700;               /* Texto em negrito */
+  cursor: pointer;                /* Muda o cursor para "mãozinha" ao passar o mouse */
+  transition: 0.3s;               /* Suaviza todas as mudanças (cor, escala) em 0.3 segundos */
+}
+
+.btn-dark {
+  background: transparent;        /* Sem cor de fundo */
+  color: white;                   /* Texto branco */
+  border: 1px solid rgba(255,255,255,0.2); /* Borda cinza clara e fina */
+  padding: 16px 30px;             /* Mesma altura/largura do botão dourado */
+  border-radius: 8px;             /* Mesma curvatura do botão dourado */
+  cursor: pointer;                /* Cursor de clique */
+}
+
+.btn-gold:hover { 
+  transform: scale(1.05);         /* Aumenta o botão em 5% no hover */
+  box-shadow: 0 10px 20px rgba(219, 170, 43, 0.2); /* Adiciona um brilho dourado embaixo no hover */
+}
+
+/* Quando a tela for menor que 768px (tablets e celulares) */
+@media (max-width: 768px) {
+  .about-section {
+    padding: 60px 5%;             /* Diminuímos o respiro para ganhar espaço */
+  }
+
+  .about-container {
+    flex-direction: column;       /* EMPILHA: texto vira em cima ou embaixo da imagem */
+    gap: 40px;                    /* Diminui o buraco entre eles */
+    text-align: center;           /* Centraliza o texto para Mobile */
+  }
+
+  .about-text h2 {
+    font-size: 2rem;              /* Diminui o título para não ocupar a tela toda */
+  }
+
+  .about-image-wrapper {
+    order: -1;                    /* Garante que a imagem apareça ANTES do texto no celular */
+    width: 100%;                  /* Imagem ocupa a largura total disponível */
+  }
+
+  .trust-badge {
+    right: 0;                     /* Ajusta o selo para não sumir da tela */
+    bottom: -10px;
+    padding: 10px 15px;           /* Diminui o tamanho do selo no mobile */
+  }
+
+  .about-buttons {
+    flex-direction: column;       /* Botões um em cima do outro para facilitar o clique com o polegar */
+    width: 100%;
+  }
+
+  .btn-gold, .btn-dark {
+    width: 100%;                  /* Botões ocupam a largura toda no celular */
+  }
+
+  .benefit-item {
+    justify-content: center;      /* Centraliza os itens da lista de benefícios */
+  }
+}
